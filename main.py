@@ -1,24 +1,28 @@
-"""Wi-Fi router excuse entry.
+"""Wi-Fi router excuse entry — one line, from the router's point of view.
 
-Writes one line (137 characters) to /output/entry.txt as UTF-8, with no
-trailing newline. The router, in its own deadpan device logic, admits it
-dropped the call on purpose: it overheard the words "we need to talk",
-panicked, and cut the connection because routing packets is its job and
-handling a breakup is not -- with its red status light as the punchline.
+This program writes exactly one English line to /output/entry.txt,
+and nothing else: no extra lines, no trailing newline.
+The line is the router's excuse: it panicked at "we need to talk,"
+dropped the call, and insists it routes packets, not breakups,
+while its status light was already blinking red — a warning sign
+that was visible before the call ever dropped.
+
+The output file is UTF-8, a single line, at most 160 characters,
+and deliberately has no trailing newline at the end.
 """
 
 import os
 
 ENTRY = (
-    "I heard 'we need to talk,' panicked, and dropped your call "
-    "— I route packets, not breakups, and my status light was "
-    "already blinking red."
+    "I heard 'we need to talk,' panicked, and dropped your call — "
+    "I route packets, not breakups, and my status light was already blinking red."
 )
 
 
 def main():
+    """Create /output if needed and write ENTRY without a trailing newline."""
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
 
 
